@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Documento</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+
+  <body>
+    <div class="container">
+      <canvas id="grafico1"></canvas>
+      <canvas id="grafico2"></canvas>
+    </div>
+  </body>
+</html>
+
+<script>
+  // Gráfifco 1
+
+  const umidade = [80, 82, 80, 85, 80, 83];
+  const temperatura = [30, 29, 28, 25, 22, 23];
+  const labelsX1 = ["12:00", "13:00", "14:00", "15:00", "16:00", "17:00"];
+
+  const grafico1 = new Chart(document.getElementById("grafico1"), {
+    type: "line",
+    data: {
+      labels: labelsX1,
+      datasets: [
+        {
+          label: "Temperatura",
+          backgroundColor: "rgb(183, 81, 113)",
+          data: temperatura,
+          borderWidth: 2,
+          borderColor: "rgb(183, 81, 113)",
+        },
+        {
+          label: "Umidade",
+          backgroundColor: "rgb(37, 150, 194)",
+          data: umidade,
+          borderWidth: 2,
+          borderColor: "rgb(37, 150, 194)",
+        },
+      ],
+    },
+  });
+
+  // Gráfifco 2
+  const labelsX2 = ["Janeiro", "Fevereiro", "Março", "Abril", "Maio", "Junho"];
+  const umidadeM = [90, 89, 93, 87, 88, 82];
+  const temperaturaM = [22, 24, 27, 23, 20, 18];
+
+  const grafico2 = new Chart(document.getElementById("grafico2"), {
+    type: "bar",
+    data: {
+      labels: labelsX2,
+      datasets: [
+        {
+          label: "Temperatura Média",
+          backgroundColor: "rgb(183, 81, 113)",
+          data: temperaturaM,
+          borderWidth: 2,
+          borderColor: "rgb(183, 81, 113)",
+        },
+        {
+          label: "Umidade Média",
+          backgroundColor: "rgb(37, 150, 194)",
+          data: umidadeM,
+          borderWidth: 2,
+          borderColor: "rgb(37, 150, 194)",
+        },
+      ],
+    },
+  });
+</script>
